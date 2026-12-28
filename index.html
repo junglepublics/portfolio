@@ -75,6 +75,7 @@ header .ln .dash{display:inline-block;width:1.4em;text-indent:0;white-space:pre}
 @media(min-width:821px) and (max-width:1399px){section.banos{display:flex;flex-direction:column;align-items:center}section.banos>*{width:100%;max-width:680px}section.banos .stackwrap{align-self:center;width:100%;max-width:680px;height:400px;min-height:0;margin:24px 0}section.banos .stk{max-height:none;margin-top:0}section.banos .stk .lays{margin-right:0}}
 #cap{font-size:16px!important;line-height:1.55!important;color:#fff!important;opacity:1!important;max-width:62ch;margin-left:auto!important;margin-right:auto!important;padding:0 18px;text-align:center;text-wrap:balance}#count{font-size:13px!important;color:#bdbdbd!important;margin-top:6px}@media(max-width:600px){#cap{font-size:15px!important}}
 #track>div{padding-bottom:128px!important}
+.stkbig{position:absolute;left:0;top:0;width:730px;height:590px;background:#fff;transform-origin:0 0}.stkbig .stk{position:absolute!important;inset:20px 24px!important;max-height:none!important;margin:0!important;cursor:default}.stkbig .stk .lays{margin-right:0!important}.stkbig .stk .lay b{font-size:13.5px!important}.stkbig .stk .lay span{font-size:11.5px!important;max-width:335px!important;line-height:1.3!important}
 </style></head><body><main>
 
 <div id="site-head"><div class="top"><a class="logo" href="#work" data-view="work"><img src="m/logo.webp" alt="Prateek Shankar"></a>
@@ -180,7 +181,10 @@ function mark(){count.textContent=(i+1)+' / '+n;[...track.children].forEach((d,k
 function close(){box.classList.remove('on');track.textContent='';document.body.style.overflow=''}
 document.querySelectorAll('section').forEach(sec=>{const items=[...sec.querySelectorAll('img.lead,.m img,.m video')];
   items.forEach((el,k)=>{el.tabIndex=0;const open=()=>{track.textContent='';n=items.length;
-    items.forEach(x=>{const d=document.createElement('div'),c=x.cloneNode(true);c.removeAttribute('loading');if(c.dataset.full)c.setAttribute('src',c.dataset.full);c.removeAttribute('class');c.removeAttribute('tabindex');if(c.style.display==='none')c.style.display='';if(c.tagName==='VIDEO'){c.controls=true;c.muted=true;c.autoplay=false}d.appendChild(c);track.appendChild(d)});
+    items.forEach(x=>{const d=document.createElement('div'),c=x.cloneNode(true);c.removeAttribute('loading');if(c.dataset.full)c.setAttribute('src',c.dataset.full);c.removeAttribute('class');c.removeAttribute('tabindex');if(c.style.display==='none')c.style.display='';if(c.tagName==='VIDEO'){c.controls=true;c.muted=true;c.autoplay=false}d.appendChild(c);track.appendChild(d);
+      const st=x.classList.contains('lead')&&sec.querySelector('.stk');
+      if(st){const W=730,H=590,f=Math.min(1.7,(innerWidth-(innerWidth>600?150:16))/W,(innerHeight-200)/H),o=document.createElement('div'),b=document.createElement('div'),k=st.cloneNode(true);
+        o.style.cssText='position:relative;flex:none;width:'+W*f+'px;height:'+H*f+'px';b.className='stkbig';b.style.transform='scale('+f+')';k.removeAttribute('tabindex');b.appendChild(k);o.appendChild(b);c.replaceWith(o)}});
     box.classList.add('on');document.body.style.overflow='hidden';show(k,false)};
     el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter')open()})})});
 document.getElementById('x').onclick=close;
@@ -208,4 +212,5 @@ document.querySelectorAll('section video').forEach(v=>o.observe(v))})();
 <script>addEventListener('load',()=>document.querySelectorAll('section img[loading=lazy]').forEach(x=>x.loading='eager'));</script>
 <script>document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.body.classList.toggle('bio',a.dataset.view==='bio');scrollTo(0,0)}));</script>
 <script>document.querySelectorAll('.stk').forEach(b=>{const go=()=>b.closest('section').querySelector('img.lead').click();b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+if(!(navigator.connection&&navigator.connection.saveData)&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);setTimeout(()=>e.target.querySelectorAll('.m img[data-full]').forEach(x=>{const i=new Image();i.src=x.dataset.full}),600)}),{rootMargin:'300px'});document.querySelectorAll('section').forEach(x=>io.observe(x))}
 if(location.hash==='#bio')document.body.classList.add('bio');</script><script>document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&!e.target.controls)e.target.playbackRate=.66},true)</script>
