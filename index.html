@@ -73,6 +73,8 @@ header .ln .dash{display:inline-block;width:1.4em;text-indent:0;white-space:pre}
 .rs2,.rs3{display:grid;gap:8px}.rs2{grid-template-columns:1fr 1fr;margin-bottom:8px}.rs3{grid-template-columns:repeat(3,1fr)}.rs2 img,.rs3 img{width:100%;height:100%;display:block;object-fit:cover}.rs2 img{aspect-ratio:1417/1000}.rs3 img{aspect-ratio:4/3}
 @media(min-width:1600px){.stk .lay b{font-size:13.5px}.stk .lay span{font-size:11.5px;max-width:335px}}
 @media(min-width:821px) and (max-width:1399px){section.banos{display:flex;flex-direction:column;align-items:center}section.banos>*{width:100%;max-width:680px}section.banos .stackwrap{align-self:center;width:100%;max-width:680px;height:400px;min-height:0;margin:24px 0}section.banos .stk{max-height:none;margin-top:0}section.banos .stk .lays{margin-right:0}}
+#cap{font-size:16px!important;line-height:1.55!important;color:#fff!important;opacity:1!important;max-width:62ch;margin-left:auto!important;margin-right:auto!important;padding:0 18px;text-align:center;text-wrap:balance}#count{font-size:13px!important;color:#bdbdbd!important;margin-top:6px}@media(max-width:600px){#cap{font-size:15px!important}}
+#track>div{padding-bottom:128px!important}
 </style></head><body><main>
 
 <div id="site-head"><div class="top"><a class="logo" href="#work" data-view="work"><img src="m/logo.webp" alt="Prateek Shankar"></a>
@@ -178,7 +180,7 @@ function mark(){count.textContent=(i+1)+' / '+n;[...track.children].forEach((d,k
 function close(){box.classList.remove('on');track.textContent='';document.body.style.overflow=''}
 document.querySelectorAll('section').forEach(sec=>{const items=[...sec.querySelectorAll('img.lead,.m img,.m video')];
   items.forEach((el,k)=>{el.tabIndex=0;const open=()=>{track.textContent='';n=items.length;
-    items.forEach(x=>{const d=document.createElement('div'),c=x.cloneNode(true);c.removeAttribute('loading');if(c.dataset.full)c.setAttribute('src',c.dataset.full);c.removeAttribute('class');c.removeAttribute('tabindex');if(c.tagName==='VIDEO'){c.controls=true;c.muted=true;c.autoplay=false}d.appendChild(c);track.appendChild(d)});
+    items.forEach(x=>{const d=document.createElement('div'),c=x.cloneNode(true);c.removeAttribute('loading');if(c.dataset.full)c.setAttribute('src',c.dataset.full);c.removeAttribute('class');c.removeAttribute('tabindex');if(c.style.display==='none')c.style.display='';if(c.tagName==='VIDEO'){c.controls=true;c.muted=true;c.autoplay=false}d.appendChild(c);track.appendChild(d)});
     box.classList.add('on');document.body.style.overflow='hidden';show(k,false)};
     el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter')open()})})});
 document.getElementById('x').onclick=close;
