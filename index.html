@@ -206,4 +206,4 @@ document.querySelectorAll('section video').forEach(v=>o.observe(v))})();
 <script>addEventListener('load',()=>document.querySelectorAll('section img[loading=lazy]').forEach(x=>x.loading='eager'));</script>
 <script>document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.body.classList.toggle('bio',a.dataset.view==='bio');scrollTo(0,0)}));</script>
 <script>document.querySelectorAll('.stk').forEach(b=>{const go=()=>b.closest('section').querySelector('img.lead').click();b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
-if(location.hash==='#bio')document.body.classList.add('bio');</script>
+if(location.hash==='#bio')document.body.classList.add('bio');</script><script>document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&!e.target.controls)e.target.playbackRate=.66},true)</script>
