@@ -106,7 +106,7 @@ header .ln.y{color:#555}
 @media(min-width:821px){.g.solo{width:64%;margin:0 auto}}
 .tags .tg{white-space:nowrap}
 p.tags{text-wrap:balance}
-@media(min-width:1180px){body.bio #bio{grid-template-columns:372px minmax(0,600px);align-items:stretch}#bio>img{height:0;min-height:100%;object-fit:cover}}
+@media(min-width:821px){body.bio #bio{grid-template-columns:260px minmax(0,1fr);align-items:start}#bio>img{max-width:none;height:auto}}
 #bio>div>p:last-child{margin-bottom:0}
 </style></head><body><main>
 
@@ -206,4 +206,6 @@ if(d.classList.contains('zoomed')){d.classList.remove('zoomed');t.style.width=''
 const r=t.getBoundingClientRect(),w=Math.min(t.naturalWidth,r.width*2.8);if(w<r.width*1.25)return;const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;t.style.width=w+'px';d.classList.add('zoomed');d.scrollLeft=fx*w-d.clientWidth/2;d.scrollTop=fy*t.offsetHeight-d.clientHeight/2});
 document.getElementById('track').addEventListener('pointerover',e=>{const t=e.target;if(t.tagName==='IMG')t.classList.toggle('can',t.naturalWidth>t.getBoundingClientRect().width*1.25)});
 document.getElementById('box').addEventListener('click',e=>{if(e.target.closest('img,video,.stkbig,button,a'))return;e.stopPropagation();document.getElementById('x').click()},true);
-if(location.hash==='#bio'){document.body.classList.add('bio');if(/(^|\.)prtk\.xyz$|^localhost$/.test(location.hostname))history.replaceState(null,'','/bio/')}</script><script>document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&!e.target.controls)e.target.playbackRate=+e.target.dataset.rate||.66},true)</script>
+if(location.hash==='#bio'){document.body.classList.add('bio');if(/(^|\.)prtk\.xyz$|^localhost$/.test(location.hostname))history.replaceState(null,'','/bio/')}</script><script>(()=>{const b=document.getElementById('bio'),img=b.querySelector('img'),txt=b.querySelector('div');let last=0;
+const fit=()=>{b.style.gridTemplateColumns='';if(innerWidth<821||!b.offsetWidth)return;const r=(img.naturalWidth/img.naturalHeight)||5/7;let w=260;for(let i=0;i<12;i++){const n=Math.round(Math.min(txt.offsetHeight*r,b.offsetWidth*.3));if(Math.abs(n-w)<2)break;w=Math.round((w+n)/2);b.style.gridTemplateColumns=w+'px minmax(0,1fr)'}};
+new ResizeObserver(()=>{if(b.offsetWidth!==last){last=b.offsetWidth;fit()}}).observe(b);img.addEventListener('load',fit);document.fonts.ready.then(fit)})();</script><script>document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&!e.target.controls)e.target.playbackRate=+e.target.dataset.rate||.66},true)</script>
