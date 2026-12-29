@@ -2,6 +2,8 @@
 
 prateek shankar — portfolio of work.
 
+Designed by Prateek Shankar. Rebuilt with Claude.
+
 A static copy of the Cargo site at prtk.xyz, taken on 15 October 2026 and served by GitHub Pages. Every page, image, video and font lives in this repository. Nothing loads from Cargo.
 
 **It is locked with a password** (15 October 2026). Each page is encrypted with `tools/lock.mjs`, and the browser decrypts it once the password is typed. The images, video and fonts are not encrypted. The unlocked pages are not kept in this repository.
