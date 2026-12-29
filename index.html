@@ -211,7 +211,6 @@ new MutationObserver(()=>setTimeout(show,80)).observe(track,{childList:true});})
 (()=>{const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;if(!window.still)v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});
 document.querySelectorAll('section video').forEach(v=>o.observe(v))})();
 </script>
-<script>addEventListener('load',()=>document.querySelectorAll('section img[loading=lazy]').forEach(x=>x.loading='eager'));</script>
 <script>(()=>{const own=/(^|\.)prtk\.xyz$|^localhost$/.test(location.hostname),show=v=>document.body.classList.toggle('bio',v);
 document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();const v=a.dataset.view==='bio';show(v);if(own&&v!==/^\/bio\/?$/.test(location.pathname))history.pushState(null,'',v?'/bio/':'/');scrollTo(0,0)}));
 if(own)addEventListener('popstate',()=>show(/^\/bio\/?$/.test(location.pathname)));})();</script>
