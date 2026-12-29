@@ -4,13 +4,19 @@ prateek shankar — portfolio of work.
 
 Designed by Prateek Shankar. Rebuilt with Claude.
 
-A static copy of the Cargo site at prtk.xyz, taken on 15 October 2026 and served by GitHub Pages. Every page, image, video and font lives in this repository. Nothing loads from Cargo.
+The site is live at https://prtk.xyz, served by GitHub Pages. A push to `main` publishes it.
 
-**It is locked with a password** (15 October 2026). Each page is encrypted with `tools/lock.mjs`, and the browser decrypts it once the password is typed. The images, video and fonts are not encrypted. The unlocked pages are not kept in this repository.
+## What is where
 
-- Each page has two files: `index.html` for wider screens and `m.html` for screens 768px wide or less, matching Cargo's own phone layout. A short script in each file opens the right one.
-- `media/` holds the images and the video. Images wider than 2400px were scaled down to 2400px, the most Cargo itself would serve to a reader.
-- `fonts/` holds the Poppins files and Cargo's social icon font. `css/site.css` is the site's own stylesheet.
-- The Google appointment button, Google Fonts and Font Awesome still load from their usual places.
+- `index.html` is the whole site: the work and the bio, with its styles and scripts.
+- `bio/index.html` is a copy of it that opens on the bio, at https://prtk.xyz/bio/. It has its own title and description. Change both files together.
+- `m/` holds the images and videos the site uses.
+- The other page folders and `m.html` send old addresses to the new site.
+- `sitemap.xml` and `robots.txt` are for search engines.
+- `css/`, `fonts/`, `media/`, `stamp/`, `project-nav/` and `tools/` are left over from the earlier copy of the site. The home and bio pages do not use them.
 
-To serve it at prtk.xyz, add a `CNAME` file containing `prtk.xyz` and point the domain's DNS at GitHub Pages.
+Visits are counted with GoatCounter, which sets no cookies.
+
+## Rights
+
+© Prateek Shankar. CC BY-NC 4.0, unless credited otherwise. Rights for work made with or for others remain with their respective holders.
